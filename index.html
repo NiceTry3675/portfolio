@@ -66,10 +66,7 @@
   .flow li.arrow { padding: 0; border: 0; color: var(--sub); font-size: 20px; }
   .flow b, .flow small { display: block; }
   .flow small { color: var(--sub); font-size: 14px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; list-style: none; }
-  .pair li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; line-height: 1.5; }
-  .pair b, .pair small { display: block; }
-  .pair small { color: var(--sub); font-size: 14.5px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .phones figcaption { text-align: center; }
   .phones figure { margin: 0; }
@@ -104,7 +101,7 @@
     section > p.key { font-size: 19px; }
     .flow { grid-template-columns: 1fr; gap: 6px; }
     .flow li.arrow { transform: rotate(90deg); line-height: 1; }
-    .pair { grid-template-columns: 1fr; gap: 8px; }
+    .pair { gap: 8px; }
     .phones { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
     .awards li { grid-template-columns: 1fr; gap: 0; }
     .facts { padding: 16px 18px; }
@@ -145,24 +142,28 @@
     <p>어머니는 국내에 번역본이 없는 외국 고전 소설을 읽고 싶어 하셨습니다. AI에 번역을 맡겨 보니 책 한 권이 한 번에 들어가지 않았고, 나눠서 넣으면 장마다 인물 이름이 바뀌고 존댓말과 반말이 섞였습니다.</p>
     <p class="key">그런데 짧은 단락만 넣으면 번역이 자연스러웠습니다. 어색해지는 곳은 구간이 바뀌는 지점이었습니다.</p>
     <figure>
-      <ul class="pair">
-        <li><small lang="en">He is Arquebusier.</small><b>그는 아쿼버스병이다.</b></li>
-        <li><small lang="en">She is Arquebusier.</small><b>그녀는 아르퀘부지어입니다.</b></li>
-      </ul>
-      <figcaption>같은 AI에 문장을 따로 맡긴 예. 같은 단어인데 이름이 달라지고 문장 끝도 ‘-이다’와 ‘-입니다’로 갈렸습니다.</figcaption>
+      <div class="pair">
+        <img src="images/catrans-example-1.png" width="400" height="400" loading="lazy" alt="He is Arquebusier를 번역하라고 하자 AI가 그는 아쿼버스병이다라고 답한 화면">
+        <img src="images/catrans-example-2.png" width="400" height="400" loading="lazy" alt="She is Arquebusier를 번역하라고 하자 AI가 그녀는 아르퀘부지어입니다라고 답한 화면">
+      </div>
+      <figcaption>같은 AI에 같은 설정으로 문장을 따로 맡긴 예. 같은 단어를 다르게 옮겼고, 문장 끝도 ‘이다’와 ‘입니다’로 달라졌습니다.</figcaption>
     </figure>
-    <p>따로 맡긴 번역은 앞에서 정한 이름과 말투를 모릅니다. 사람 번역가는 이런 내용을 노트에 적어 둡니다. 그래서 AI도 구간마다 새로 나온 이름과 용어, 주인공의 말투를 번역 노트에 더하게 했습니다. 이름과 용어는 이번 구간에 나오는 것만 골라, 앞 구간의 끝부분과 함께 보여 주었습니다. 노트를 전부 넣으면 글이 길어져 AI가 중요한 내용을 놓치기 쉽기 때문입니다.</p>
+    <p>따로 맡긴 번역은 앞에서 정한 이름과 말투를 모릅니다. 사람 번역가는 이런 내용을 노트에 적어 둡니다. 그래서 AI도 이름과 용어, 인물별 말투를 번역 노트에 적고, 구간을 넘어갈 때마다 고쳐서 다음 번역에 참고하게 했습니다. 이름과 용어는 이번 구간에 나오는 것만 골라, 앞 구간의 끝부분과 함께 보여 주었습니다. 노트를 전부 넣으면 글이 길어져 AI가 중요한 내용을 놓치기 쉽기 때문입니다.</p>
     <figure>
       <ul class="flow">
-        <li class="note"><b>번역 노트에 더하기</b><small>이름 · 용어 · 주인공 말투</small></li><li class="arrow" aria-hidden="true">→</li>
+        <li class="note"><b>번역 노트 고치기</b><small>이름 · 용어 · 인물별 말투</small></li><li class="arrow" aria-hidden="true">→</li>
         <li><b>필요한 것만 고르기</b><small>앞 구간 끝부분과 함께</small></li><li class="arrow" aria-hidden="true">→</li>
         <li><b>이번 구간 번역</b><small>끝나면 다음 구간으로</small></li>
       </ul>
     </figure>
+    <figure>
+      <img src="images/catrans-note.jpg" width="1497" height="889" loading="lazy" alt="Catrans에서 AI가 정리한 주인공 이름, 문체, 고유명사 번역 노트를 사용자가 확인하고 고치는 화면">
+      <figcaption>번역을 시작하기 전에 AI가 파악한 문체와 고유명사 번역 노트를 사용자가 보고 고칠 수 있게 했습니다.</figcaption>
+    </figure>
     <p>번역이 끝난 뒤에는 빠진 문장, 달라진 이름, 잘못 옮긴 말을 AI가 찾아 고칠 문장과 이유를 보여 줍니다. 실제로 고칠지는 사용자가 고릅니다.</p>
     <figure>
       <img src="images/catrans-check.jpg" width="1014" height="486" loading="lazy" alt="Catrans 검증 화면. 원문의 brothers가 오빠들로 번역된 것을 찾아 남동생들로 고치자고 제안하고 이유를 보여 준다">
-      <figcaption>『젊은 베르터의 슬픔』 검증 화면. ‘오빠들’로 옮긴 brothers를 ‘남동생들’로 고치자고 제안합니다.</figcaption>
+      <figcaption>『젊은 베르테르의 슬픔』 검증 화면. ‘오빠들’로 옮긴 brothers를 ‘남동생들’로 고치자고 제안합니다.</figcaption>
     </figure>
     <p>어머니는 이 프로그램을 직접 써서 소설을 읽으셨고, 써 본 의견도 주셨습니다.</p>
     <p>제 생각이 맞는지 혼자서는 알 수 없어 2025년 7월에 누구나 쓸 수 있게 공개했습니다. 처음에는 사용자가 자기 AI 키를 직접 입력해야 했는데, 보안이 걱정된다는 의견을 받고 키 관리 방식을 바꿨습니다. 사용자가 믿고 맡길 수 있는지도 중요하다는 걸 그때 배웠습니다.</p>
